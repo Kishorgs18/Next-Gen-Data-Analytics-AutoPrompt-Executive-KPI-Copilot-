@@ -1,0 +1,5 @@
+# Executive preferences for prompt alignment
+executive:
+  region_focus: Asia-Pacific
+  primary_kpis: [Revenue, Churn, Risk]
+  summary_style: "business-friendly"
