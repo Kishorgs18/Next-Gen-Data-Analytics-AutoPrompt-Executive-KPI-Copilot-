@@ -12,8 +12,9 @@ from slack_bolt import App
 from slack_bolt.adapter.socket_mode import SocketModeHandler
 from dotenv import load_dotenv
 from agent import autoprompt_runner
+from agent.llm import get_completion
 
-load_dotenv("../.env")
+load_dotenv()
 SLACK_BOT_TOKEN = os.environ["SLACK_BOT_TOKEN"]
 SLACK_SIGNING_SECRET = os.environ["SLACK_SIGNING_SECRET"]
 
@@ -24,9 +25,9 @@ def handle_ask(ack, body, logger):
     ack()
     user = body["user_id"]
     text = body.get("text", "")
-    # Use LLM (stub, replace with model call)
     prompt = autoprompt_runner.create_prompt(text, ["Revenue", "Churn"], "Asia-Pacific")
-    response = f"[AI Summary, Region: Asia-Pacific]\n{prompt}\n[stubbed LLM answer here]"
+    answer = get_completion(prompt)        # real LLM call (graceful if no key)
+    response = f"[AI Summary — Asia-Pacific]\n{answer}"
     app.client.chat_postMessage(channel=body["channel_id"], text=response)
 
 @app.command("/modify_bot")
